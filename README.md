@@ -1,8 +1,8 @@
-# 🐝 Data Aquino Arduino API
+# 🐝 Dat-Aquino Arduino API
 
 ## 📖 Sobre o Projeto
 
-A **Data Aquino Arduino API** é uma API desenvolvida como parte do projeto de pesquisa e inovação Bee Follow, realizado no primeiro semestre do curso de Ciência da Computação.
+A **Dat-Aquino Arduino API** é uma API desenvolvida como parte do projeto de pesquisa e inovação Bee Follow, realizado no primeiro semestre do curso de Ciência da Computação.
 
 Sua finalidade é realizar a comunicação entre o Arduino e o banco de dados MySQL, recebendo as informações coletadas pelo sensor de temperatura LM35 e permitindo o armazenamento das medições realizadas nas colmeias.
 

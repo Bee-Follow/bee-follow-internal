@@ -20,10 +20,10 @@ const serial = async (
   let poolBancoDados = mysql
     .createPool({
       host: "localhost", // Colocar as informações do nosso Banco de Dados
-      user: "aluno",
-      password: "Sptech#2024",
+      user: "root",
+      password: "#Franciscone07@",
       database: "beefollow",
-      port: 3307,
+      port: 3306,
     })
     .promise();
 
@@ -57,12 +57,14 @@ const serial = async (
       const valores = data.split(";");
       // const sensorDigital = parseInt(valores[0]);
       const sensorTemperatura = parseFloat(valores[0]);
-
+      var acrescimo = Math.random() * (38 - 33) + 33 - sensorTemperatura;
+      var Temperatura_mais_dez = acrescimo + sensorTemperatura
+      console.log("Valores capturados pelo LM35: ",sensorTemperatura)
+      console.log("Valores acrescidos para a Prova de Conceito: ",acrescimo)
       // armazena os valores dos sensores nos arrays correspondentes
-      valoresSensorTemperatura.push(sensorTemperatura);
+      valoresSensorTemperatura.push(Temperatura_mais_dez);
       // insere os dados no banco de dados (se habilitado)
       if (HABILITAR_OPERACAO_INSERIR) {
-        if (sensorTemperatura < 34) {
             var aleatorio = Math.random()
             var min = 1
             var max = 11
@@ -70,48 +72,10 @@ const serial = async (
             var sensor = Number(formatado.toFixed(0))
           await poolBancoDados.execute(
             "INSERT INTO leitura_temperatura (temperatura, fk_sensor) VALUES (?,?)",
-             [sensorTemperatura, sensor]
-          );
-          console.log("valores inseridos no banco: ", sensorTemperatura);
-          await poolBancoDados.execute(
-            "INSERT INTO alerta (tipoAlerta, status_alerta, fk_leitura_temperatura) VALUES (?,?, LAST_INSERT_ID())",
-            ['Temperatura baixa', 0]
-          )
-          console.log("valores inseridos no banco: ", 'Temperatura Baixa');
-        } else if (sensorTemperatura > 38) {
-            var aleatorio = Math.random()
-            var min = 1
-            var max = 11
-            var formatado = (aleatorio * (max - min) + min)
-            var sensor = Number(formatado.toFixed(0))  
-          await poolBancoDados.execute(
-            "INSERT INTO leitura_temperatura (temperatura, fk_sensor) VALUES (?,?)",
-            [sensorTemperatura, sensor]
-          );
-          console.log("valores inseridos no banco: ", sensorTemperatura);
-          await poolBancoDados.execute(
-            "INSERT INTO alerta (tipoAlerta, status_alerta, fk_leitura_temperatura) VALUES (?,?, LAST_INSERT_ID())",
-            ['Temperatura alta', 0]
-          )
-          console.log("valores inseridos no banco: ", 'Temperatura Alta');
-        } else {
-            var aleatorio = Math.random()
-            var min = 1
-            var max = 11
-            var formatado = (aleatorio * (max - min) + min)
-            var sensor = Number(formatado.toFixed(0))
-          await poolBancoDados.execute(
-            "INSERT INTO leitura_temperatura (temperatura, fk_sensor) VALUES (?,?)",
-            [sensorTemperatura, sensor]
-          );
-          console.log("valores inseridos no banco: ", sensorTemperatura);
-          await poolBancoDados.execute(
-            "INSERT INTO alerta (tipoAlerta, status_alerta, fk_leitura_temperatura) VALUES (?,?, LAST_INSERT_ID())",
-            ['Temperatura normal', 0]
-          )
-          console.log("valores inseridos no banco: ", 'Temperatura Normal');
+             [Temperatura_mais_dez, sensor]
+          ); 
+          console.log('Valores inseridos no banco de dados: ',Temperatura_mais_dez)
         }
-      }
     });
 
   // evento para lidar com erros na comunicação serial
